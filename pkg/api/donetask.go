@@ -9,21 +9,26 @@ import (
 
 func doneTaskHandler(w http.ResponseWriter, r *http.Request) {
 
+	if r.Method != http.MethodPost {
+		writeJSON(w, map[string]string{"error": "Не верный метод"}, http.StatusMethodNotAllowed)
+		return
+	}
+
 	var id string
 	id = r.URL.Query().Get("id")
 
 	if id == "" {
-		writeJSON(w, map[string]string{"error": "Не верны идентификатор"}, http.StatusMethodNotAllowed)
+		writeJSON(w, map[string]string{"error": "Не указан идентификатор"}, http.StatusBadRequest)
 		return
 	}
 	task, err := db.GetTask(id)
 	if err != nil {
-		writeJSON(w, map[string]string{"error": "Не верны идентификатор"}, http.StatusMethodNotAllowed)
+		writeJSON(w, map[string]string{"error": "Не найдена задача по указаному id"}, http.StatusBadRequest)
 		return
 	}
 	err = checkRepeat(task)
 	if err != nil {
-		writeJSON(w, map[string]string{"error": "Не верны идентификатор"}, http.StatusMethodNotAllowed)
+		writeJSON(w, map[string]string{"error": "Ошибка на стороне сервера "}, http.StatusInternalServerError)
 	}
 	writeJSON(w, map[string]int64{}, http.StatusOK)
 }

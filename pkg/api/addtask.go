@@ -9,13 +9,6 @@ import (
 )
 
 func addTaskHandler(w http.ResponseWriter, r *http.Request) {
-	defer r.Body.Close() // Явно закрываем тело запроса
-
-	if r.Method != http.MethodPost {
-		writeJSON(w, map[string]string{"error": "Метод не поддерживается"}, http.StatusMethodNotAllowed)
-		return
-	}
-
 	var task db.Task
 
 	//  Десериализация JSON из тела запроса
@@ -90,5 +83,8 @@ func checkDate(task *db.Task) error {
 func writeJSON(w http.ResponseWriter, data any, status int) {
 	w.Header().Set("Content-Type", "application/json; charset=UTF-8")
 	w.WriteHeader(status)
-	json.NewEncoder(w).Encode(data)
+	err := json.NewEncoder(w).Encode(data)
+	if err != nil {
+		fmt.Println("Ошибка кодирования JSON")
+	}
 }

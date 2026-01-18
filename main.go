@@ -20,10 +20,10 @@ func main() {
 		panic(err)
 	}
 
+	defer db.Close()
 	err = server.Run()
 	if err != nil {
 		panic(err)
 	}
 	fmt.Println("Завершаем работу")
-	defer db.Close()
 }

@@ -62,6 +62,8 @@ func taskHandler(w http.ResponseWriter, r *http.Request) {
 		updateTaskHandler(w, r)
 	case http.MethodDelete:
 		deleteTaskHandler(w, r)
+	default:
+		writeJSON(w, map[string]string{"error": "метод не поддерживается"}, http.StatusMethodNotAllowed)
 	}
 }
 

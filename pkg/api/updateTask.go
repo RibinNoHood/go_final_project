@@ -8,7 +8,6 @@ import (
 
 func updateTaskHandler(w http.ResponseWriter, r *http.Request) {
 	var task db.Task
-	defer r.Body.Close() // Явно закрываем тело запроса
 
 	if r.Method != http.MethodPut {
 		writeJSON(w, map[string]string{"error": "Метод не поддерживается"}, http.StatusMethodNotAllowed)

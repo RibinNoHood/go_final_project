@@ -31,7 +31,6 @@ func GetTask(id string) (*Task, error) {
 	if err != nil {
 		return &Task{}, err
 	}
-	fmt.Println(task.Date)
 	return task, nil
 }
 

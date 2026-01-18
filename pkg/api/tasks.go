@@ -5,12 +5,14 @@ import (
 	"net/http"
 )
 
+const taskCount = 50
+
 type TasksResp struct {
 	Tasks []*db.Task `json:"tasks"`
 }
 
 func respTaskHandler(w http.ResponseWriter, r *http.Request) {
-	tasks, err := db.Tasks(50) // в параметре максимальное количество записей
+	tasks, err := db.Tasks(taskCount) // в параметре максимальное количество записей
 	if err != nil {
 		writeJSON(w, map[string]string{"error": "Не указан заголовок задачи"}, http.StatusBadRequest)
 		// здесь вызываете функцию, которая возвращает ошибку в JSON
